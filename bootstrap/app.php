@@ -26,6 +26,11 @@ return Application::configure(basePath: dirname(__DIR__))
             'patient.auth'      => \App\Http\Middleware\PatientAuth::class,
         ]);
 
+        // Semua halaman web tidak boleh disimpan di cache browser (cegah tampilan lama lewat tombol Back)
+        $middleware->web(append: [
+            \App\Http\Middleware\NoStoreCache::class,
+        ]);
+
         // Tamu / sesi habis diarahkan ke halaman login yang sesuai (bukan /auth yang 404)
         $middleware->redirectGuestsTo(fn ($request) => $request->is('admin/*')
             ? route('login.admin')

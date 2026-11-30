@@ -35,7 +35,7 @@
                         <span class="text-muted" style="font-size:13px;">
                             <i class="bi bi-cake2 me-1"></i>
                             {{ $patient->tanggal_lahir->format('d M Y') }}
-                            ({{ $patient->tanggal_lahir->diffInYears(now()) }} tahun)
+                            ({{ (int) $patient->tanggal_lahir->diffInYears(now()) }} tahun)
                         </span>
                     @endif
                     @if($patient->telepon)
@@ -139,9 +139,10 @@
                     <th style="font-size:12px;color:#888;font-weight:600;">KOLESTEROL</th>
                     <th style="font-size:12px;color:#888;font-weight:600;">ASAM URAT</th>
                     <th style="font-size:12px;color:#888;font-weight:600;">TENSI</th>
-                    <th style="font-size:12px;color:#888;font-weight:600;">DATA TAMBAHAN</th>
+                    <th style="font-size:12px;color:#888;font-weight:600;">SUHU / NADI / RESP</th>
                     <th style="font-size:12px;color:#888;font-weight:600;">BMI</th>
-                    <th style="font-size:12px;color:#888;font-weight:600;">CATATAN GIZI</th>
+                    <th style="font-size:12px;color:#888;font-weight:600;">DATA TAMBAHAN</th>
+                    <th style="font-size:12px;color:#888;font-weight:600;">CATATAN</th>
                     <th style="font-size:12px;color:#888;font-weight:600;">PETUGAS</th>
                 </tr>
             </thead>
@@ -206,6 +207,17 @@
     @endif
 </td>
 
+{{-- Suhu / Nadi / Respirasi --}}
+<td style="font-size:12px;">
+    @if($rec->suhu || $rec->nadi || $rec->respirasi)
+        @if($rec->suhu)<div>Suhu: <strong>{{ $rec->suhu }}°C</strong></div>@endif
+        @if($rec->nadi)<div>Nadi: <strong>{{ $rec->nadi }}/mnt</strong></div>@endif
+        @if($rec->respirasi)<div>Resp: <strong>{{ $rec->respirasi }}/mnt</strong></div>@endif
+    @else
+        <span class="text-muted">-</span>
+    @endif
+</td>
+
 {{-- BMI --}}
 <td>
     @if($rec->bmi)
@@ -241,12 +253,15 @@
     @endif
 </td>
 
-{{-- Catatan Gizi --}}
-<td>
-    @if($rec->catatan_gizi)
-        <span style="font-size:12px;">
-            {{ Str::limit($rec->catatan_gizi, 50) }}
-        </span>
+{{-- Catatan (gizi + tambahan) --}}
+<td style="font-size:12px;">
+    @if($rec->catatan_gizi || $rec->catatan)
+        @if($rec->catatan_gizi)
+            <div><span class="text-muted">Gizi:</span> {{ Str::limit($rec->catatan_gizi, 50) }}</div>
+        @endif
+        @if($rec->catatan)
+            <div><span class="text-muted">Catatan:</span> {{ Str::limit($rec->catatan, 50) }}</div>
+        @endif
     @else
         <span class="text-muted">-</span>
     @endif
@@ -258,7 +273,7 @@
                 </tr>
                 @empty
                 <tr>
-                        <td colspan="9" class="text-center py-4 text-muted">
+                        <td colspan="10" class="text-center py-4 text-muted">
                         <i class="bi bi-clipboard2 d-block mb-1 opacity-25 fs-3"></i>
                         Belum ada riwayat pemeriksaan.
                     </td>

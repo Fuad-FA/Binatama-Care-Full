@@ -254,7 +254,14 @@ class TransactionController extends Controller
             'qrUrl'       => $qrUrl,
         ]);
 
-        $pdf->setPaper([0, 0, 226.77, 700], 'portrait');
+        // Tinggi kertas mengikuti isi nota supaya selalu muat satu halaman
+        $rec    = $transaction->medicalRecord;
+        $tinggi = 620
+            + 18 * $transaction->items->count()
+            + 18 * count($rec?->custom_data ?? [])
+            + ($rec?->catatan_gizi ? 40 : 0)
+            + ($rec?->catatan ? 40 : 0);
+        $pdf->setPaper([0, 0, 226.77, $tinggi], 'portrait');
 
         return $pdf->stream('nota-' . $transaction->no_transaksi . '.pdf');
     }

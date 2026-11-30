@@ -118,7 +118,7 @@ class ProductController extends Controller
             'stok'           => $request->stok,
             'satuan'         => $request->satuan,
             'keterangan'     => $request->keterangan,
-            'is_active'      => $request->boolean('is_active', true),
+            // 'is_active'      => $request->boolean('is_active', true),
         ]);
 
         ActivityLog::create([

@@ -75,7 +75,7 @@ class UserController extends Controller
         'jabatan'              => $request->jabatan,
         'barcode'              => $request->barcode,
         'is_active'            => true,
-        'must_change_password' => $request->role === 'siswa',
+        'must_change_password' => true, // guru & siswa wajib ganti password saat login pertama
     ]);
 
     ActivityLog::create([
@@ -189,7 +189,7 @@ class UserController extends Controller
     {
         if ($user->role === 'admin') abort(403);
 
-        $default = $user->role === 'siswa' ? 'siswa' : 'guru123';
+        $default = $user->role === 'siswa' ? 'siswa' : 'password'; // sama dengan password default import
 
         $user->update([
             'password'             => Hash::make($default),

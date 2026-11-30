@@ -26,10 +26,25 @@ return Application::configure(basePath: dirname(__DIR__))
             'patient.auth'      => \App\Http\Middleware\PatientAuth::class,
         ]);
 
+        // Semua halaman web tidak boleh disimpan di cache browser (cegah tampilan lama lewat tombol Back)
+        $middleware->web(append: [
+            \App\Http\Middleware\NoStoreCache::class,
+        ]);
+
         // Tamu / sesi habis diarahkan ke halaman login yang sesuai (bukan /auth yang 404)
-        $middleware->redirectGuestsTo(fn ($request) => $request->is('admin/*')
-            ? route('login.admin')
-            : route('login.guru'));
+        // Halaman staf (/staff/*) dipakai bersama oleh admin, guru, dan siswa, sehingga peran terakhir
+        // yang login di browser ini (cookie login_role) dipakai untuk memilih halaman login yang tepat.
+        $middleware->redirectGuestsTo(function ($request) {
+            if ($request->is('admin/*')) {
+                return route('login.admin');
+            }
+
+            return match ($request->cookie('login_role')) {
+                'admin' => route('login.admin'),
+                'siswa' => route('login.siswa'),
+                default => route('login.guru'),
+            };
+        });
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

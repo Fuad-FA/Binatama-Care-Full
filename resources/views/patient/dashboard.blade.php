@@ -151,7 +151,7 @@
     </div>
 
     {{-- Statistik --}}
-    <div class="px-4 mb-3">
+    {{-- <div class="px-4 mb-3">
         <div class="row g-2">
             <div class="col-6">
                 <div class="stat-pill text-center">
@@ -170,7 +170,32 @@
                 </div>
             </div>
         </div>
+    </div> --}}
+
+{{-- Statistik --}}
+    {{-- <div class="px-4 mb-3">
+        <div class="row g-2">
+            <div class="col-12">
+                <div class="stat-pill text-center">
+                    <div style="font-size:28px;font-weight:800;color:var(--hijau);">
+                        {{ $totalVisit }}
+                    </div>
+                    <div style="font-size:12px;color:#888;">Total Kunjungan</div>
+                </div>
+            </div>
+        </div>
+    </div> --}}
+
+    {{-- Statistik --}}
+    <div class="mx-3 mb-3">
+        <div class="stat-pill text-center">
+            <div style="font-size:28px;font-weight:800;color:var(--hijau);">
+                {{ $totalVisit }}
+            </div>
+            <div style="font-size:12px;color:#888;">Total Kunjungan</div>
+        </div>
     </div>
+
 
     {{-- Hasil Pemeriksaan Terakhir --}}
     @if($latestRecord)

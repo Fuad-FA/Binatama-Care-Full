@@ -77,9 +77,14 @@ public function loginGuru(Request $request)
         'password' => 'required|string',
     ]);
 
-    $user = User::where(function($q) use ($request) {
-        $q->where('username', $request->username)
-          ->orWhere('email', $request->username);
+    // Rapikan input: spasi di pinggir dibuang, huruf kecil, dan spasi di tengah
+    // dianggap garis bawah (username hasil import dibentuk dari nama: budi_santoso)
+    $input = strtolower(trim($request->username));
+    $kandidat = array_unique([$input, preg_replace('/\s+/', '_', $input)]);
+
+    $user = User::where(function($q) use ($kandidat) {
+        $q->whereIn('username', $kandidat)
+          ->orWhereIn('email', $kandidat);
     })->where('role', 'guru')->first();
 
     // User tidak ditemukan

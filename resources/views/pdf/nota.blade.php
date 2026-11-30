@@ -305,8 +305,8 @@
 <tr>
     <td class="i-nama">{{ $item->nama_item }}</td>
     <td class="i-satuan">
-        @if($item->harga > 0)
-            Rp {{ number_format($item->harga, 0, ',', '.') }}
+        @if($item->harga_satuan > 0)
+            Rp {{ number_format($item->harga_satuan, 0, ',', '.') }}
         @else
             <span style="color:#555;font-size:9px;">Gratis</span>
         @endif

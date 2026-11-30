@@ -91,7 +91,7 @@
                     </select>
                 </div>
 
-                <div class="col-12">
+                {{-- <div class="col-12">
                     <div class="form-check form-switch">
                         <input class="form-check-input" type="checkbox" name="is_active"
                                id="is_active" value="1"
@@ -100,7 +100,7 @@
                             Produk Aktif
                         </label>
                     </div>
-                </div>
+                </div> --}}
             </div>
 
             <div class="d-flex gap-2 mt-4">

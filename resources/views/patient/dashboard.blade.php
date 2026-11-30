@@ -256,7 +256,10 @@
             </div>
             <div class="text-end">
                 <div class="result-value">{{ $latestRecord->asam_urat }} mg/dl</div>
-                <span class="result-badge-normal">Lihat detail</span>
+                @php $asamOk = $latestRecord->statusAsamUrat() === 'Normal'; @endphp
+                <span class="{{ $asamOk ? 'result-badge-normal' : 'result-badge-abnormal' }}">
+                    {{ $latestRecord->statusAsamUrat() }}
+                </span>
             </div>
         </div>
         @endif
@@ -318,6 +321,39 @@
     @endforeach
 </div>
 @endif
+
+        @if($latestRecord->bmi)
+        <div class="result-item">
+            <div>
+                <div class="result-label">BMI</div>
+                <div style="font-size:10px;color:#aaa;">
+                    {{ $latestRecord->berat_badan }} kg / {{ $latestRecord->tinggi_badan }} cm
+                </div>
+            </div>
+            <div class="text-end">
+                <div class="result-value" style="color:{{ $latestRecord->warnaBmi() }};">
+                    {{ number_format($latestRecord->bmi, 2) }} kg/m²
+                </div>
+                <span class="{{ $latestRecord->kategoriBmi() === 'Normal' ? 'result-badge-normal' : 'result-badge-abnormal' }}">
+                    {{ $latestRecord->kategoriBmi() }}
+                </span>
+            </div>
+        </div>
+        @endif
+
+        @if($latestRecord->catatan_gizi)
+        <div class="result-item" style="display:block;">
+            <div class="result-label mb-1">Catatan Konsultasi Gizi</div>
+            <div style="font-size:13px;color:#555;">{{ $latestRecord->catatan_gizi }}</div>
+        </div>
+        @endif
+
+        @if($latestRecord->catatan)
+        <div class="result-item" style="display:block;">
+            <div class="result-label mb-1">Catatan</div>
+            <div style="font-size:13px;color:#555;">{{ $latestRecord->catatan }}</div>
+        </div>
+        @endif
 
         <div class="p-3 text-center">
             <a href="{{ route('patient.records') }}"

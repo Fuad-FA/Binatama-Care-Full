@@ -5,7 +5,7 @@
 
 @section('content')
 <div class="row justify-content-center">
-<div class="col-lg-7">
+<div class="col-lg-10">
 
 <div class="card border-0 shadow-sm" style="border-radius:12px;">
     <div class="card-header fw-bold text-white py-3 d-flex justify-content-between align-items-center"
@@ -115,6 +115,91 @@
             </a>
         </div>
     </div>
+</div>
+
+{{-- Riwayat Transaksi --}}
+<div class="card border-0 shadow-sm mt-4" style="border-radius:12px;">
+    <div class="card-header fw-bold py-3" style="background:#f8f9fa;border-radius:12px 12px 0 0;">
+        <i class="bi bi-receipt me-2"></i> Riwayat Transaksi
+        <span class="text-muted fw-normal" style="font-size:13px;">
+            (Total {{ $transactions->total() }} transaksi)
+        </span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead style="background:#f8f9fa;">
+                <tr>
+                    <th class="ps-4" style="font-size:12px;color:#888;font-weight:600;">NO. TRANSAKSI</th>
+                    <th style="font-size:12px;color:#888;font-weight:600;">PASIEN</th>
+                    <th style="font-size:12px;color:#888;font-weight:600;">ITEM</th>
+                    <th style="font-size:12px;color:#888;font-weight:600;">TOTAL</th>
+                    <th style="font-size:12px;color:#888;font-weight:600;">TANGGAL</th>
+                    <th style="font-size:12px;color:#888;font-weight:600;">AKSI</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse($transactions as $trx)
+                <tr>
+                    <td class="ps-4">
+                        <code style="background:#f0f4f8;padding:3px 8px;border-radius:4px;font-size:12px;">
+                            {{ $trx->no_transaksi }}
+                        </code>
+                    </td>
+                    <td>
+                        <div class="fw-semibold" style="font-size:14px;">
+                            {{ $trx->patient->nama }}
+                        </div>
+                        <div style="font-size:11px;color:#888;">
+                            {{ $trx->patient->no_rm }}
+                        </div>
+                    </td>
+                    <td>
+                        <span class="badge"
+                              style="background:#e3f2fd;color:var(--biru-tua);">
+                            {{ $trx->items->count() }} item
+                        </span>
+                    </td>
+                    <td class="fw-bold" style="color:var(--hijau);">
+                        {{ $trx->totalFormatted() }}
+                        @if($trx->diskon > 0)
+                            <div style="font-size:11px;color:var(--orange);">
+                                Diskon: Rp {{ number_format($trx->diskon, 0, ',', '.') }}
+                            </div>
+                        @endif
+                    </td>
+                    <td style="font-size:13px;color:#888;">
+                        {{ $trx->created_at->format('d M Y, H:i') }}
+                    </td>
+                    <td>
+                        <div class="d-flex gap-1">
+                            <a href="{{ route('staff.transactions.show', $trx) }}"
+                               class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                            <a href="{{ route('staff.transactions.nota', $trx) }}"
+                               target="_blank"
+                               class="btn btn-sm btn-outline-success" title="Cetak Nota">
+                                <i class="bi bi-printer"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                @empty
+                <tr>
+                    <td colspan="6" class="text-center py-5 text-muted">
+                        <i class="bi bi-receipt fs-1 d-block mb-2 opacity-25"></i>
+                        Belum ada transaksi.
+                    </td>
+                </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+    @if($transactions->hasPages())
+        <div class="card-footer bg-white border-0 py-3">
+            {{ $transactions->links() }}
+        </div>
+    @endif
 </div>
 
 </div>

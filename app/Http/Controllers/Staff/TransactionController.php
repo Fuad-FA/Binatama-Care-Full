@@ -215,7 +215,11 @@ class TransactionController extends Controller
 
     public function show(Transaction $transaction)
     {
-        if ($transaction->user_id !== auth()->id()) abort(403);
+        // Pemilik transaksi boleh melihat miliknya sendiri; admin boleh melihat milik siapa saja
+        // (disamakan dengan nota() di bawah, supaya admin bisa membuka riwayat transaksi staf lain).
+        if ($transaction->user_id !== auth()->id() && auth()->user()->role !== 'admin') {
+            abort(403);
+        }
 
         $transaction->load(['patient', 'user', 'items', 'medicalRecord']);
         return view('staff.transactions.show', compact('transaction'));

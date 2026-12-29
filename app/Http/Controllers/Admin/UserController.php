@@ -93,7 +93,14 @@ class UserController extends Controller
     public function show(User $user)
     {
         if ($user->role === 'admin') abort(403);
-        return view('admin.users.show', compact('user'));
+
+        // Riwayat transaksi milik akun ini, sama seperti yang dilihat staf itu sendiri
+        $transactions = $user->transactions()
+            ->with(['patient', 'items'])
+            ->orderByDesc('created_at')
+            ->paginate(10, ['*'], 'trx_page');
+
+        return view('admin.users.show', compact('user', 'transactions'));
     }
 
     // Form edit user
